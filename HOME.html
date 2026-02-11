@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Matopo Community - Home</title>
+<style>
+/* ===== FULL SCREEN VIDEO BACKGROUND ===== */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+#bgVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  object-fit: cover;
+  opacity: 0.6;
+}
+
+/* ===== HEADER & NAV ===== */
+header {
+  text-align: center;
+  padding: 50px 20px 20px;
+  color: #fff;
+  text-shadow: 2px 2px 6px #000;
+}
+
+header h1 {
+  font-size: 3em;
+  animation: fadeInDown 2s ease forwards;
+}
+header p {
+  font-size: 1.3em;
+  animation: fadeInUp 2s ease forwards;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 20px;
+}
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px 20px;
+  background: rgba(31,60,136,0.7);
+  border-radius: 5px;
+  transition: 0.3s;
+}
+nav a:hover {
+  background: rgba(58,123,213,0.9);
+}
+
+/* ===== CONTAINER STYLES ===== */
+.container {
+  max-width: 1000px;
+  margin: 40px auto;
+  background: rgba(255,255,255,0.9);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  padding: 30px;
+}
+
+h2 { color: #1f3c88; }
+ul, ol { margin-left: 20px; }
+p.strike { text-decoration: line-through; }
+
+/* ===== BUTTON ===== */
+button {
+  background-color: #1f3c88;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 1em;
+}
+button:hover { background-color: #3a7bd5; }
+
+/* ===== IMAGE STYLING ===== */
+.section img {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInDown {
+  0% { opacity: 0; transform: translateY(-50px);}
+  100% { opacity: 1; transform: translateY(0);}
+}
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(50px);}
+  100% { opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+<body>
+<video autoplay muted loop playsinline id="bgVideo">
+  <source src="C:\Users\LENOVO\OneDrive\Desktop\community problems\images\water.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <h1>Matopo Community</h1>
+  <p>Tracking Problems • Creating Solutions • Building Trust</p>
+</header>
+
+<!-- ===== NAVIGATION ===== -->
+<nav>
+  <a href="index.html">Home</a>
+  <a href="problems.html">Problems</a>
+  <a href="solutions.html">Solutions</a>
+  <a href="report.html">Report</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="container section">
+  <h2>Welcome to Matopo Community Portal</h2>
+  <p>
+    This portal allows members to report problems, track progress, and view solutions in a transparent and collaborative environment.
+  </p>
+
+  <h3>Features:</h3>
+  <ul>
+    <li>Submit new problems easily</li>
+    <li>Track problem resolution progress</li>
+    <li>View completed solutions</li>
+    <li>Contact community leaders directly</li>
+  </ul>
+
+  <h3>Steps to Get Started:</h3>
+  <ol>
+    <li>Navigate to the "Report" page</li>
+    <li>Fill in your problem details</li>
+    <li>Community leaders review and update status</li>
+    <li>View solution progress in "Solutions"</li>
+  </ol>
+
+  <h3>Example Strikethrough:</h3>
+  <p class="strike">Old method of manually reporting issues.</p>
+
+  <h3>Featured Image</h3>
+  <div class="section">
+    <img src="images/community.jpg" alt="Community Meeting">
+  </div>
+
+  <button onclick="window.location.href='report.html'">Report a Problem Now</button>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Matopo Community | Solutions</title>
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b0b0b;
+      color: white;
+      margin: 0;
+    }
+
+    nav {
+      background: #3a7bd5;
+      padding: 15px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .solution-card {
+      background: rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+      transition: transform 0.3s;
+    }
+
+    .solution-card:hover {
+      transform: scale(1.02);
+    }
+
+    .solution-card img, .solution-card video {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .progress-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    progress {
+      width: 80%;
+      height: 20px;
+    }
+
+    .btn-progress {
+      padding: 6px 12px;
+      background: #1f3c88;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-progress:hover {
+      background: #3a7bd5;
+    }
+
+    h1, h2 {
+      text-shadow: 2px 2px 8px #000;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="problems.html">Problems</a>
+    <a href="solutions.html">Solutions</a>
+    <a href="report.html">Report</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="container">
+    <h1>Community Solutions</h1>
+    <div class="solution-card">
+      <img src="C:\Users\LENOVO\OneDrive\Desktop\community problems\images\roadworks.jpg" alt="Community Meeting"style="width:70%; max-width:500px; display:block; margin:auto;">
+<br>
+      <video autoplay muted loop playsinline style="width:70%; max-width:500px; display:block; margin:auto; border-radius:10px;">
+        <source src="C:\Users\LENOVO\OneDrive\Desktop\community problems\images\roadworks.mp4" type="video/mp4">
+      </video>
+      <h2>Road Rehabilitation Plan</h2>
+      <ol>
+        <li><strike>Community meeting held</strike></li>
+        <li>Request council funding</li>
+        <li>Hire contractors</li>
+        <li>Complete road resurfacing</li>
+      </ol>
+      <div class="progress-container">
+        <progress id="roadProgress" value="50" max="100"></progress>
+        <button class="btn-progress" onclick="increaseProgress('roadProgress')">+10%</button>
+      </div>
+    </div>
+    <div class="solution-card">
+      <img src="C:\Users\LENOVO\OneDrive\Desktop\community problems\images\zesa.webp" alt="Power Solutions"style="width:70%; max-width:500px; display:block; margin:auto;">
+>
+<br>
+      <video autoplay muted loop playsinline style="width:70%; max-width:500px; display:block; margin:auto; border-radius:10px;">
+        <source src="C:\Users\LENOVO\OneDrive\Desktop\community problems\images\259949_medium.mp4" type="video/mp4">
+      </video>
+      <h2>Power Supply Improvement</h2>
+      <ul>
+        <li>Install backup generators</li>
+        <li>Engage ZESA for better maintenance</li>
+        <li>Community solar energy awareness</li>
+      </ul>
+      <div class="progress-container">
+        <progress id="powerProgress" value="25" max="100"></progress>
+        <button class="btn-progress" onclick="increaseProgress('powerProgress')">+10%</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function increaseProgress(id) {
+      const bar = document.getElementById(id);
+      if(bar.value + 10 <= bar.max){
+        bar.value += 10;
+      } else {
+        bar.value = bar.max;
+        alert('Solution completed! 🎉');
+      }
+    }
+  </script>
+  <footer>
+<p>Matopo Community Tracker © 2026</p>
+</footer>
+</body>
+</html>
+

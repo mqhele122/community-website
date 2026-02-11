@@ -1,0 +1,116 @@
+
+<html>
+<head>
+<title>Admin Dashboard</title>
+<link rel="icon" type="image/png" href="images/icon.png">
+<style>
+body{
+  font-family:Arial;
+  background:
+  linear-gradient(rgba(0,0,0,0.8),rgba(0,0,0,0.8)),
+  url("images/comm.jpg");
+  background-size:cover;
+  background-attachment:fixed;
+  color:white;
+  padding:20px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:rgba(15,23,42,0.95);
+}
+
+th,td{
+  border:1px solid #334155;
+  padding:10px;
+}
+
+th{
+  background:#1e293b;
+}
+
+button{
+  padding:5px 8px;
+  border:none;
+  cursor:pointer;
+  border-radius:5px;
+}
+
+.solve{background:#22c55e;}
+.delete{background:#ef4444;}
+.progress{background:#38bdf8;}
+</style>
+</head>
+
+<body>
+
+<h1>🛡️ Community Leaders Dashboard</h1>
+<a href="index.html" style="color:#38bdf8;">⬅ Home</a>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Location</th>
+<th>Problem</th>
+<th>Description</th>
+<th>Status</th>
+<th>Progress</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="data"></tbody>
+</table>
+
+<script>
+let problems = JSON.parse(localStorage.getItem("problems")) || [];
+let table=document.getElementById("data");
+
+function render(){
+  table.innerHTML="";
+  problems.forEach((p,i)=>{
+    let row=document.createElement("tr");
+    row.innerHTML=`
+      <td>${p.name}</td>
+      <td>${p.location}</td>
+      <td>${p.type}</td>
+      <td>${p.description}</td>
+      <td>${p.status || "Pending"}</td>
+      <td>${p.progress || 0}%</td>
+      <td>
+        <button class="progress" onclick="addProgress(${i})">+10%</button>
+        <button class="solve" onclick="markSolved(${i})">Solved</button>
+        <button class="delete" onclick="remove(${i})">Delete</button>
+      </td>
+    `;
+    table.appendChild(row);
+  });
+}
+
+function addProgress(i){
+  problems[i].progress = (problems[i].progress || 0) + 10;
+  localStorage.setItem("problems",JSON.stringify(problems));
+  render();
+}
+
+function markSolved(i){
+  problems[i].status="Solved";
+  localStorage.setItem("problems",JSON.stringify(problems));
+  render();
+}
+
+function remove(i){
+  if(confirm("Delete this problem?")){
+    problems.splice(i,1);
+    localStorage.setItem("problems",JSON.stringify(problems));
+    render();
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>

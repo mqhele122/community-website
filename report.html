@@ -1,0 +1,208 @@
+
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Report a Problem – Matopo Community</title>
+<link rel="icon" type="image/png" href="images/icon.png">
+<style>
+body{
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background:
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+    url("images/communityy.jpg");
+  background-size: cover;
+  background-attachment: fixed;
+  color: white;
+}
+
+/* Header GIF */
+.header-visual img{
+  height: 150px;
+  width: auto;
+  display: block;
+  margin: 20px auto;
+}
+.corner-gif{
+  position: fixed;
+  top: 20px;
+  left: 0;
+  width: 100%;
+  pointer-events: none; /* prevents blocking clicks */
+}
+
+.corner-gif img{
+  width: 120px;   /* size of GIF */
+  position: absolute;
+  animation: juggle 50s infinite alternate ease-in-out;
+}
+
+/* Animation */
+@keyframes juggle{
+  0%{
+    left: 10px;   /* top-left */
+  }
+  100%{
+    left: calc(100% - 130px); /* top-right */
+  }
+}
+
+/* Form container */
+.container{
+  max-width: 800px;
+  margin: 30px auto;
+  background: rgba(15,23,42,0.95);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 25px black;
+}
+
+h1{
+  text-align: center;
+}
+
+label{
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+input[type="text"],
+textarea,
+select{
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: none;
+}
+
+textarea{
+  resize: vertical;
+}
+
+.radio-group{
+  margin-top: 10px;
+}
+
+.radio-group input{
+  margin-right: 5px;
+}
+
+/* Buttons */
+.buttons{
+  margin-top: 20px;
+  text-align: center;
+}
+
+button{
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.submit{
+  background: #22c55e;
+}
+
+.reset{
+  background: #ef4444;
+  color: white;
+  margin-left: 10px;
+}
+
+/* Links */
+.nav{
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.nav a{
+  color: #38bdf8;
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<div class="corner-gif">
+  <img src="images/giphy (2).webp" alt="Report GIF">
+</div>
+<div class="nav">
+  <a href="index.html">Home</a>
+  <a href="problems.html">Problems</a>
+  <a href="solutions.html">Solutions</a>
+</div>
+
+<!-- FORM -->
+<div class="container">
+  <h1>📢 Report a Community Problem</h1>
+  <p>Please provide accurate details so community leaders can respond effectively.</p>
+
+  <form id="reportForm">
+
+    <label>Full Name</label>
+    <input type="text" id="name" required>
+
+    <label>Location / Area</label>
+    <input type="text" id="location" required>
+
+    <label>Problem Type</label>
+    <select id="type">
+      <option>Roads</option>
+      <option>Water</option>
+      <option>Electricity</option>
+      <option>Health</option>
+      <option>Environment</option>
+      <option>Other</option>
+    </select>
+
+    <label>Problem Description</label>
+    <textarea id="description" rows="4" placeholder="Describe the problem..."></textarea>
+
+    <label>Priority Level</label>
+    <div class="radio-group">
+      <input type="radio" name="priority" value="High" checked> High
+      <input type="radio" name="priority" value="Medium"> Medium
+      <input type="radio" name="priority" value="Low"> Low
+    </div>
+
+    <div class="buttons">
+      <button type="submit" class="submit">Submit Problem</button>
+      <button type="reset" class="reset">Unsubmit</button>
+    </div>
+
+  </form>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+document.getElementById("reportForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let problems = JSON.parse(localStorage.getItem("problems")) || [];
+
+  let problem = {
+    name: document.getElementById("name").value,
+    location: document.getElementById("location").value,
+    type: document.getElementById("type").value,
+    description: document.getElementById("description").value,
+    priority: document.querySelector('input[name="priority"]:checked').value,
+    status: "Pending",
+    progress: 0
+  };
+
+  problems.push(problem);
+  localStorage.setItem("problems", JSON.stringify(problems));
+
+  alert("✅ Problem submitted successfully!");
+  this.reset();
+});
+</script>
+
+</body>
+</html>
